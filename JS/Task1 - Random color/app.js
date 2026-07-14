@@ -1,5 +1,7 @@
 const button = document.getElementById('colorBtn');
 const block = document.getElementById('colorBlock');
+const widthInput = document.getElementById('width');
+const heightInput = document.getElementById('height');
 
 function getRandomColor() {
     const letters = '0123456789ABCDEF';
@@ -15,3 +17,18 @@ button.addEventListener('click', function () {
     block.style.backgroundColor = newColor;
 });
 
+function updateBlockSize() {
+    const widthValue = widthInput.value;
+    const heightValue = heightInput.value;
+
+    if (widthValue) {
+        block.style.width = widthValue + 'px';
+    }
+
+    if (heightValue) {
+        block.style.height = heightValue + 'px';
+    }
+}
+
+widthInput.addEventListener('input', updateBlockSize);
+heightInput.addEventListener('input', updateBlockSize);
