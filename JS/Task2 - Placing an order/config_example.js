@@ -1,0 +1,1 @@
+const YANDEX_MAPS_API_KEY = 'ВСТАВЬ_СВОЙ_КЛЮЧ_СЮДА';
