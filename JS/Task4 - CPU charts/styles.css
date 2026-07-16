@@ -1,0 +1,18 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+h1 {
+    font-size: 20px;
+}
+
+#stats {
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+#stats span {
+    font-weight: bold;
+}
