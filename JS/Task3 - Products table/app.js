@@ -1,20 +1,11 @@
 let allProducts = [];
 
-let realUrl = "http://exercise.develop.maximaster.ru/service/products/";
+let url = "/api/products";
 
-// сервис отдаёт данные только внутри платформы (нужна сессия/логин),
-// поэтому с локального сервера напрямую он недоступен - см. переписку с ботом
-
-// === реальный вариант (раскомментировать, если решение будет тестироваться
-// на самой платформе, где уже есть авторизация) ===
-// var url = realUrl;
-
-// === демо вариант для защиты: локальный файл с тестовыми данными,
-// логика работы полностью идентична реальной ===
-let url = "products.json";
-
+// вешаем обработчик на кнопку
 document.getElementById("updateBtn").addEventListener("click", updateTable);
 
+// грузим данные при открытии страницы
 loadData();
 
 function loadData() {
@@ -42,12 +33,14 @@ function updateTable() {
     let fromField = document.getElementById("priceFrom");
     let toField = document.getElementById("priceTo");
 
+    // если поле пустое - берём значение по умолчанию (из placeholder)
     let fromInput = fromField.value.trim() === "" ? fromField.placeholder : fromField.value;
     let toInput = toField.value.trim() === "" ? toField.placeholder : toField.value;
 
     let from = Number(fromInput);
     let to = Number(toInput);
 
+    // проверка на корректность ввода
     if (isNaN(from) || isNaN(to)) {
         errorBlock.innerText = "Введите корректные числовые значения цены";
         return;
@@ -63,6 +56,7 @@ function updateTable() {
         return;
     }
 
+    // если оба поля 0 - показываем все товары
     if (from === 0 && to === 0) {
         renderTable(allProducts);
         return;
