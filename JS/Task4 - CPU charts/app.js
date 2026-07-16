@@ -74,6 +74,16 @@ async function updateCpuData() {
     updateStatsText();
 }
 
+function updateStatsText() {
+    const errorPercent = totalRequests === 0
+        ? 0
+        : Math.round((errorRequests / totalRequests) * 100);
+
+    document.getElementById("totalCount").textContent = totalRequests;
+    document.getElementById("errorCount").textContent = errorRequests;
+    document.getElementById("errorPercent").textContent = errorPercent;
+}
+
 
 updateCpuData();
 
