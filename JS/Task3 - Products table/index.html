@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="filter">
+            <label for="priceFrom">Цена от:</label>
+            <input type="text" id="priceFrom" placeholder="0">
+            <label for="priceTo">до:</label>
+            <input type="text" id="priceTo" placeholder="10000">
+            <button id="updateBtn">Обновить</button>
+        </div>
+
+        <div id="tableBlock"></div>
+    </div>
+
+    <div id="errorBlock" class="error"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
