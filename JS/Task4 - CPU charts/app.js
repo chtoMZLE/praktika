@@ -39,6 +39,42 @@ const cpuChart = new Chart(ctx, {
     }
 });
 
+async function updateCpuData() {
+    let value;
+
+    try {
+        const response = await fetch(SERVICE_URL);
+        const text = await response.text();
+        value = Number(text.trim());
+    } catch (err) {
+        console.log("Ошибка запроса:", err);
+        value = 0;
+    }
+
+    totalRequests++;
+
+    if (value === 0) {
+        errorRequests++;
+        value = lastGoodValue;
+    } else {
+        lastGoodValue = value;
+    }
+
+    const timeLabel = new Date().toLocaleTimeString();
+    labels.push(timeLabel);
+    values.push(value);
+
+    if (labels.length > MAX_POINTS) {
+        labels.shift();
+        values.shift();
+    }
+
+    cpuChart.update();
+
+    updateStatsText();
+}
+
+
 updateCpuData();
 
 setInterval(updateCpuData, 5000);
