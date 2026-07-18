@@ -1,3 +1,10 @@
+<?php
+require 'logic.php';
+
+/** @var array $entries */
+/** @var string $error */
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
