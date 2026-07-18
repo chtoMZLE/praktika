@@ -87,6 +87,17 @@ function startEdit(cell) {
     });
 }
 
+function addColumn() {
+    colCount++;
+    saveToStorage();
+    renderTable();
+}
+
+function addRow() {
+    rowCount++;
+    saveToStorage();
+    renderTable();
+}
 
 
 loadFromStorage();
