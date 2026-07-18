@@ -1,0 +1,43 @@
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+}
+
+h1 {
+    font-size: 20px;
+}
+
+.calc-wrap {
+    width: 260px;
+}
+
+#city,
+#weight {
+    width: 100%;
+    height: 26px;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    padding: 2px 5px;
+}
+
+#calcBtn {
+    width: 100%;
+    height: 26px;
+    border: 1px solid #999;
+    background: #eee;
+    cursor: pointer;
+}
+
+#calcBtn:hover {
+    background: #ddd;
+}
+
+#result {
+    margin-top: 12px;
+}
+
+.error {
+    color: red;
+}
