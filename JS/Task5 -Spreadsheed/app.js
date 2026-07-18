@@ -147,5 +147,23 @@ function removeRow() {
     renderTable();
 }
 
+function columnHasData(colIndex) {
+    for (var r = 0; r < rowCount; r++) {
+        if (data[r + "-" + colIndex]) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function rowHasData(rowIndex) {
+    for (var c = 0; c < colCount; c++) {
+        if (data[rowIndex + "-" + c]) {
+            return true;
+        }
+    }
+    return false;
+}
+
 loadFromStorage();
 renderTable();
