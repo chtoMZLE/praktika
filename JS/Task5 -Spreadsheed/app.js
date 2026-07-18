@@ -99,6 +99,53 @@ function addRow() {
     renderTable();
 }
 
+function removeColumn() {
+    if (colCount <= 1) {
+        alert("Нельзя удалить последний столбец!");
+        return;
+    }
+
+    var lastColIndex = colCount - 1;
+
+    if (columnHasData(lastColIndex)) {
+        var sure = confirm("В последнем столбце есть данные. Удалить столбец вместе с данными?");
+        if (!sure) {
+            return;
+        }
+    }
+
+    for (var r = 0; r < rowCount; r++) {
+        delete data[r + "-" + lastColIndex];
+    }
+
+    colCount--;
+    saveToStorage();
+    renderTable();
+}
+
+function removeRow() {
+    if (rowCount <= 1) {
+        alert("Нельзя удалить последнюю строку!");
+        return;
+    }
+
+    var lastRowIndex = rowCount - 1;
+
+    if (rowHasData(lastRowIndex)) {
+        var sure = confirm("В последней строке есть данные. Удалить строку вместе с данными?");
+        if (!sure) {
+            return;
+        }
+    }
+
+    for (var c = 0; c < colCount; c++) {
+        delete data[lastRowIndex + "-" + c];
+    }
+
+    rowCount--;
+    saveToStorage();
+    renderTable();
+}
 
 loadFromStorage();
 renderTable();
