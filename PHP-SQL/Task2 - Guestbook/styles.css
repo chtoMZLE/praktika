@@ -1,0 +1,49 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+h1 {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 15px;
+}
+
+.entry {
+    border: 1px solid #333;
+    padding: 8px 12px;
+    margin-bottom: 15px;
+}
+
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+    font-size: 14px;
+}
+
+.entry-author {
+    color: #0000cc;
+}
+
+input[type=text],
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin-top: 15px;
+    border: 1px solid #333;
+}
+
+textarea {
+    height: 70px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 20px;
+}
+
+.error {
+    color: red;
+}
