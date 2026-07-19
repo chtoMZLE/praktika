@@ -1,0 +1,56 @@
+@baseUrl = http://localhost/public/api/products
+
+### 1. GET - список всех товаров
+GET {{baseUrl}}/
+
+### 2. GET - один товар по id (должен существовать после schema.sql)
+GET {{baseUrl}}/1/
+
+### 3. GET - несуществующий товар (ожидаем 404)
+GET {{baseUrl}}/9999/
+
+### 4. POST - создать новый товар (ожидаем 201 и Location в заголовках)
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+    "name": "Тестовый товар",
+    "quantity": 10,
+    "price": 500
+}
+
+### 5. POST - некорректные данные (ожидаем 400)
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+    "name": "",
+    "quantity": -5,
+    "price": "не число"
+}
+
+### 6. PUT - обновить товар с id=1 (ожидаем 200)
+PUT {{baseUrl}}/1/
+Content-Type: application/json
+
+{
+    "name": "Бумага для принтера (обновлено)",
+    "quantity": 7,
+    "price": 9999
+}
+
+### 7. PUT - обновить несуществующий товар (ожидаем 404)
+PUT {{baseUrl}}/9999/
+Content-Type: application/json
+
+{
+    "name": "Кто-то",
+    "quantity": 1,
+    "price": 1
+}
+
+### 8. DELETE - удалить товар с id=2 (ожидаем 204, пустой ответ)
+DELETE {{baseUrl}}/2/
+
+### 9. DELETE - удалить его же ещё раз (ожидаем 404, товара уже нет)
+DELETE {{baseUrl}}/2/
